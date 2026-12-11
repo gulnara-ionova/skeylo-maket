@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skeylo — макет главной по ТЗ</title>
+<meta name="x-note" content="Интерактивный макет главной страницы юридического сайта для селлеров маркетплейсов. Тёмный первый экран с видео, счётчиками и формой заявки, выпадающее меню услуг, плитки ситуаций, решения судов с фильтром, команда, отзывы, шаблоны возражений, материалы и футер. Прототип лендинга по техническому заданию.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--o:#F08A19;--od:#D97706;--ink:#14161A;--txt:#3b3f46;--mut:#6b7079;--bg:#fff;--soft:#F6F5F2;--ln:#E4E2DD;--dline:rgba(255,255,255,.18);--dmut:rgba(255,255,255,.78)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+h2{font-size:40px;line-height:1.1;font-weight:700;color:var(--ink);letter-spacing:-.3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.sec{padding:88px 0}
+.lead{margin-top:12px;font-size:18px;color:var(--mut);max-width:720px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--o);color:#fff;font:700 15px Manrope,Arial,sans-serif;border:0;cursor:pointer;height:48px;padding:0 24px;transition:background .2s;white-space:nowrap}
+.btn:hover{background:var(--od)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.btn--ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:#fff}
+.more{display:inline-block;margin-top:28px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--o);padding-bottom:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--od);background:#FDF0E1;padding:4px 8px}
+.ph{background:repeating-linear-gradient(135deg,#ECEAE5 0 10px,#E4E2DD 10px 20px);color:#8a8e96;display:grid;place-items:center;font-size:12px;font-weight:600;text-align:center}
+.note{font-size:12px;color:#9a9ea6;margin-top:10px}
+@media (max-width:860px){.wrap{padding:0 18px}.sec{padding:56px 0}h2{font-size:28px}.lead{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ================= 2.1–2.2 ШАПКА И ПЕРВЫЙ ЭКРАН ================= -->
+<style>
+.hero{position:relative;height:760px;overflow:hidden;isolation:isolate;color:#fff;background:#0E0F12}
+.hero video,.hero .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.hero .fb{background:linear-gradient(120deg,#22252c,#2f333b 45%,#1a1c21)}
+.hero .shade{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(10,11,14,.88) 0%,rgba(10,11,14,.72) 38%,rgba(10,11,14,.25) 62%,rgba(10,11,14,0) 80%),linear-gradient(180deg,rgba(10,11,14,.55) 0%,rgba(10,11,14,0) 22%)}
+.hd{position:relative;z-index:20;display:flex;align-items:center;gap:26px;padding:20px 56px;border-bottom:1px solid var(--dline)}
+.logo{display:flex;flex-direction:column;line-height:1;flex:none}
+.logo img{height:30px;width:auto;align-self:flex-start}
+.logo span{font-size:11px;color:var(--dmut);margin-top:6px}
+.nav{display:flex;gap:22px;font-size:14px;font-weight:500;margin-left:10px}
+.nav>a,.nav .dd>button{opacity:.92;white-space:nowrap;color:#fff;background:none;border:0;font:inherit;cursor:pointer;padding:10px 0}
+.nav>a:hover,.nav .dd>button:hover{color:var(--o);opacity:1}
+.dd{position:relative}
+.dd>button::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);margin-left:8px;transition:transform .2s}
+.dd.open>button::after{transform:rotate(-135deg) translate(-1px,-1px)}
+.ddm{position:absolute;left:-18px;top:100%;width:380px;background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.35);padding:10px 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:.18s}
+.dd.open .ddm{opacity:1;visibility:visible;transform:none}
+.ddm a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 20px;font-size:14.5px;font-weight:600}
+.ddm a:hover{background:var(--soft);color:var(--od)}
+.ddm a small{font-size:11px;font-weight:600;color:#9a9ea6;white-space:nowrap}
+.ddm .all{border-top:1px solid var(--ln);margin-top:6px;padding-top:12px;color:var(--od)}
+.hr{margin-left:auto;display:flex;align-items:center;gap:12px}
+.phone{font-weight:700;font-size:16px;white-space:nowrap;color:#fff}
+.phone svg{display:none}
+.msg{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--dline);color:#fff;font-size:10px;font-weight:800;flex:none}
+.msg:hover{border-color:var(--o)}
+.msg svg{width:18px;height:18px}
+.burger{display:none;background:none;border:1px solid var(--dline);color:#fff;width:40px;height:40px;font-size:20px;cursor:pointer}
+.hc{position:relative;z-index:2;padding:62px 56px 0;max-width:820px}
+.hc h1{font-size:54px;line-height:1.08;font-weight:700;letter-spacing:-.5px;color:#fff}
+.hc .sub{margin-top:18px;font-size:22px;line-height:1.35;font-weight:500;color:var(--dmut)}
+.usp{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:760px}
+.usp div.i{background:rgba(255,255,255,.07);border:1px solid var(--dline);border-left:3px solid var(--o);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:18px}
+.num{font-size:38px;font-weight:800;line-height:1;color:var(--o);white-space:nowrap;font-variant-numeric:tabular-nums}
+.num em{font-style:normal;font-size:22px;font-weight:700;margin-left:4px}
+.usp p{margin-top:8px;font-size:14px;line-height:1.35;color:var(--dmut)}
+.plat{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.plat span{font-size:13px;font-weight:600;padding:7px 12px;border:1px solid var(--dline);background:rgba(0,0,0,.25)}
+.cta{margin-top:28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cta .btn{height:58px;padding:0 30px;font-size:17px}
+.cta p{font-size:14px;line-height:1.4;color:var(--dmut);max-width:330px}
+.di{position:absolute;right:56px;bottom:40px;z-index:2;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.94);color:var(--ink);padding:12px 16px;font-size:12px;line-height:1.3;max-width:300px}
+.di b{flex:none;font-size:13px;color:#fff;background:var(--ink);padding:6px 8px;white-space:nowrap}
+.di strong{display:block;font-size:13px}
+/* мобильное меню */
+.mm{display:none;position:fixed;inset:0;z-index:60;background:#0E0F12;color:#fff;overflow:auto;padding:18px}
+.mm.open{display:block}
+.mm .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mm .top button{background:none;border:0;font-size:30px;cursor:pointer;color:#fff;width:44px;height:44px}
+.mm a,.mm summary{display:block;padding:14px 0;border-bottom:1px solid var(--dline);font-size:17px;font-weight:600;cursor:pointer;list-style:none}
+.mm summary::-webkit-details-marker{display:none}
+.mm summary::after{content:"＋";float:right;color:var(--od)}
+.mm details[open] summary::after{content:"－"}
+.mm details a{padding:11px 0 11px 14px;font-size:15px;font-weight:500}
+.mm .btn{width:100%;margin-top:20px}
+@media (max-width:1200px){.nav{display:none}.burger{display:block}.hr{margin-left:auto}}
+@media (max-width:860px){
+ .hero{height:auto;padding-bottom:28px}
+ .hd{padding:14px 18px;gap:10px}
+ .logo img{height:24px}.logo span{font-size:9.5px}
+ .phone span,.hr>.btn{display:none}
+ .phone{width:36px;height:36px;border-radius:50%;border:1px solid var(--dline);display:grid;place-items:center}
+ .phone svg{display:block}
+ .hc{padding:30px 18px 0}.hc h1{font-size:34px}.hc .sub{font-size:17px}
+ .usp{grid-template-columns:1fr;gap:10px}
+ .usp div.i{display:flex;align-items:center;gap:14px;padding:14px}.num{font-size:30px;min-width:120px}.usp p{margin-top:0}
+ .cta .btn{width:100%;font-size:16px;padding:0 16px}
+ .di{position:relative;right:auto;bottom:auto;margin:24px 18px 0;max-width:none}
+ .hero .shade{background:rgba(10,11,14,.72)}
+}
+</style>
+<section class="hero" id="top">
+  <div class="fb"></div>
+  <video autoplay muted loop playsinline preload="auto" src="https://skeylo.ru/wp-content/uploads/2025/05/img_1671-1.mp4" onerror="this.remove()"></video>
+  <div class="shade"></div>
+  <header class="hd">
+    <a href="#top" class="logo" aria-label="Skeylo, на главную"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjEiIGhlaWdodD0iMzciIHZpZXdCb3g9IjAgMCAxMjEgMzciIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xMDEuOTM5IDkuMDE1NjJDOTUuNjg0IDkuMDE1NjIgOTAuNjEzMyAxNC4wODM3IDkwLjYxMzMgMjAuMzM2MkM5MC42MTMzIDI2LjU4ODggOTUuNjg0IDMxLjY2MjEgMTAxLjkzOSAzMS42NjIxQzEwOC4xOTQgMzEuNjYyMSAxMTMuMjYyIDI2LjU5NDEgMTEzLjI2MiAyMC4zMzYyQzExMy4yNjIgMTQuMDc4NCAxMDguMTkyIDkuMDE1NjIgMTAxLjkzOSA5LjAxNTYyWk0xMDEuOTM5IDI4LjUyMTJDOTcuNDE2OCAyOC41MjEyIDkzLjc1NjkgMjQuODU1OSA5My43NTY5IDIwLjMzNjJDOTMuNzU2OSAxNS44MTY1IDk3LjQxNjggMTIuMTUzOSAxMDEuOTM5IDEyLjE1MzlDMTA2LjQ2MiAxMi4xNTM5IDExMC4xMjQgMTUuODE2NSAxMTAuMTI0IDIwLjMzNjJDMTEwLjEyNCAyNC44NTU5IDEwNi40NTkgMjguNTIxMiAxMDEuOTM5IDI4LjUyMTJaIiBmaWxsPSJ3aGl0ZSI+PC9wYXRoPjxwYXRoIGQ9Ik01NS44NTUxIDBINTIuMjgwNEw1MC4xNDgzIDcuMDU2NDFINTIuMzA5Nkw1NS44NTUxIDBaIiBmaWxsPSIjRjA4QTE5Ij48L3BhdGg+PHBhdGggZD0iTTExLjc3MzEgMTguNzI2MkMxMC41ODA2IDE4LjQ5NDYgOS42NzI5NSAxOC4yOTc2IDkuMDQ3NDMgMTguMTM3OUM4LjQyMTkxIDE3Ljk3ODIgNy43MDMyMyAxNy43NTIgNi44ODg3MiAxNy40NjE4QzYuMDc0MjEgMTcuMTcxNyA1LjQ4NTk1IDE2LjgzNjMgNS4xMjM5NSAxNi40NTgzQzQuNzU5MjggMTYuMDgwNCA0LjU3ODI4IDE1LjYzMDUgNC41NzgyOCAxNS4xMDYxQzQuNTc4MjggMTQuMzc5NSA0Ljk5MzUyIDEzLjcyNDcgNS44MjEzNCAxMy4xNDQ0QzYuNjQ5MTYgMTIuNTY0MSA3LjgzMzY2IDEyLjI3MTMgOS4zNzQ4MyAxMi4yNzEzQzExLjI5NCAxMi4yNzEzIDEyLjgwMzIgMTIuODIyMyAxMy45MTA1IDEzLjkyN0MxNC40MDU2IDE0LjQyMjEgMTQuNzgzNiAxNC45NTk4IDE1LjA0NDUgMTUuNTRIMTguNzQ5N0MxOC40MDEgMTQuMzQ3NSAxNy44NDczIDEzLjI1ODkgMTcuMDk0IDEyLjI3MTNDMTUuMjA0MiAxMC4wOTEzIDEyLjYzMjkgOSA5LjM3NzQ5IDlDNi43NjA5NSA5IDQuNzI3MzQgOS41ODgyNiAzLjI3NCAxMC43NjQ4QzEuODIwNjcgMTEuOTQxMyAxLjA5NCAxMy4zODkzIDEuMDk0IDE1LjEwMzVDMS4wOTQgMTguMzg4MSAzLjQ5MjI3IDIwLjUyNTYgOC4yODg4MiAyMS41MTMxQzkuNDgxMyAyMS43NDczIDEwLjM4OSAyMS45NDE2IDExLjAxNDUgMjIuMTAxM0MxMS42NCAyMi4yNjEgMTIuMzU4NyAyMi40ODczIDEzLjE3MzIgMjIuNzc3NEMxMy45ODc3IDIzLjA2NzYgMTQuNTc2IDIzLjQwMyAxNC45MzggMjMuNzgwOUMxNS4zIDI0LjE1ODkgMTUuNDgzNiAyNC42MDg3IDE1LjQ4MzYgMjUuMTMzMUMxNS40ODM2IDI2LjA5MTQgMTUuMDM5MSAyNi44NzY2IDE0LjE1MjcgMjcuNDg4OEMxMy4yNjY0IDI4LjA5ODQgMTEuODkyOSAyOC40MDQ1IDEwLjAzMjMgMjguNDA0NUM3Ljk2Njc0IDI4LjQwNDUgNi4yODE4MyAyNy43NDk3IDQuOTc0ODkgMjYuNDQyN0M0LjQ1MDUyIDI1LjkxODMgNC4wMjk5NSAyNS4yNjYyIDMuNzEwNTQgMjQuNDgxSDBDMC40MDcyNTQgMjUuODQ2NSAxLjAxNjggMjcuMDUyMyAxLjgzMTMxIDI4LjEwMUMzLjc1MDQ3IDMwLjQ4MzMgNi40ODE0NiAzMS42NzU4IDEwLjAyNyAzMS42NzU4QzEyLjg0NTggMzEuNjc1OCAxNS4wNDE4IDMxLjA1MDMgMTYuNjA5NiAyOS44MDE5QzE4LjE4IDI4LjU1MzUgMTguOTY1MyAyNi45OTY0IDE4Ljk2NTMgMjUuMTM1OEMxOC45NjUzIDIxLjg1MTEgMTYuNTY3IDE5LjcxMzcgMTEuNzcwNCAxOC43MjYySDExLjc3MzFaIiBmaWxsPSJ3aGl0ZSI+PC9wYXRoPjxwYXRoIGQ9Ik01MS4yNTk1IDkuMDE1NjJDNDUuMDAxNiA5LjAxNTYyIDM5LjkzMzYgMTQuMDgzNyAzOS45MzM2IDIwLjMzODlDMzkuOTMzNiAyNi41OTQxIDQ1LjAwMTYgMzEuNjYyMSA1MS4yNTk1IDMxLjY2MjFDNTYuMTA5MyAzMS42NjIxIDYwLjI0NTcgMjguNjE0NCA2MS44NTg4IDI0LjMyNjNINTguNDA2NEM1Ny4wMDYzIDI2LjgyODMgNTQuMzMxMiAyOC41MjEyIDUxLjI1OTUgMjguNTIxMkM0Ny4wODMyIDI4LjUyMTIgNDMuNjQ2OCAyNS40MDE2IDQzLjE0MTEgMjEuMzY2M0g1OS4zNzUzVjIxLjM3NDNINjIuNTMyMkM2Mi41NjQxIDIxLjAzMzYgNjIuNTgwMSAyMC42ODc2IDYyLjU4MDEgMjAuMzM4OUM2Mi41ODAxIDE0LjA4MzcgNTcuNTEyMSA5LjAxNTYyIDUxLjI1OTUgOS4wMTU2MlpNNDMuMzAzNCAxOC40MTQ0QzQ0LjE2ODUgMTQuODIzNyA0Ny4zOTczIDEyLjE1MzkgNTEuMjU5NSAxMi4xNTM5QzU1LjEyMTggMTIuMTUzOSA1OC4zNDc5IDE0LjgyMzcgNTkuMjEzIDE4LjQxNDRINDMuMzAzNFoiIGZpbGw9IndoaXRlIj48L3BhdGg+PHBhdGggZD0iTTQxLjMyNDQgOS40MTE5MkgzNi4zMjgyTDI1LjE4NTkgMjAuMDEzOFYwLjAwNzgxMjVIMjEuODI0MVYzMS4yNzA2SDI1LjE4NTlWMjQuNzYyNUwyOC4zNDU1IDIxLjc1NzNMMzYuODYwNiAzMS4yNTczSDQxLjQ4NDFMMzAuODQyMyAxOS4zODNMNDEuMzI0NCA5LjQxMTkyWiIgZmlsbD0id2hpdGUiPjwvcGF0aD48cGF0aCBkPSJNNzIuOTU0MyAyOC4yNjMxTDY2LjA2MjkgOS4zNDU3SDYyLjQ4ODJMNzAuNDY1NiAzMS4yNDk2TDcwLjQ3MzUgMzEuMjcwOUg3MS44NTc3TDcxLjE2NTYgMzMuMTcxNEw3MC43NjEgMzQuMjgxNEw2OS4xOTU5IDM4LjU3NzVMNjguNDM5OSA0MC42NTM3SDcyLjAyTDcyLjc3NiAzOC41Nzc1TDcyLjk1NDMgMzguMDg1MUw3NC4zNDExIDM0LjI4MTRMNzQuNzQzMSAzMy4xNzY3TDc1LjQzNTEgMzEuMjcwOUw3NS40NDMxIDMxLjI0OTZMODMuNDIwNSA5LjM0NTdINzkuODQzTDcyLjk1NDMgMjguMjYzMVoiIGZpbGw9IndoaXRlIj48L3BhdGg+PHBhdGggZD0iTTg4LjQxNTMgMC4wMjkyOTY5SDg1LjA1MDhWMzEuMjQ5NUg4OC40MTUzVjAuMDI5Mjk2OVoiIGZpbGw9IndoaXRlIj48L3BhdGg+PC9zdmc+" alt="skéylo"><span>юристы для селлеров маркетплейсов</span></a>
+    <nav class="nav" aria-label="Основное меню">
+      <div class="dd" id="dd">
+        <button type="button" aria-expanded="false" aria-haspopup="true">С чем помогаем</button>
+        <div class="ddm" id="ddm" role="menu"></div>
+      </div>
+      <a href="#sudy">Решения судов</a>
+      <a href="#team">Команда</a>
+      <a href="#">О компании</a>
+      <a href="#materials">Полезные материалы</a>
+      <a href="#footer">Контакты</a>
+    </nav>
+    <div class="hr">
+      <a class="phone" href="tel:+79303333551" aria-label="Позвонить +7 (930) 333-35-51"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>+7 (930) 333-35-51</span></a>
+      <a class="msg" href="#" target="_blank" rel="noopener" title="Написать в Telegram" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="#fff"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM8.3 13.5l9.6-6c.5-.3.9-.1.5.2l-8 7.3-.3 3.3-1.8-4.8z"/></svg></a>
+      <a class="msg" href="#" target="_blank" rel="noopener" title="Написать в MAX" aria-label="MAX">MAX</a>
+      <button class="btn js-open" style="height:40px;padding:0 18px;font-size:14px">Бесплатная консультация</button>
+      <button class="burger" id="burger" aria-label="Открыть меню">☰</button>
+    </div>
+  </header>
+
+  <div class="hc">
+    <h1>Юристы для селлеров Wildberries и Ozon</h1>
+    <p class="sub">Возвращаем селлерам деньги, удержанные маркетплейсами</p>
+    <div class="usp">
+      <div class="i"><div class="num"><span class="count" data-target="520">520</span><em>млн ₽</em></div><p>уже взыскали через претензии и суды</p></div>
+      <div class="i"><div class="num"><span class="count" data-target="1800">1800</span><em>+</em></div><p>клиентов за 2023–2026 годы</p></div>
+      <div class="i"><div class="num"><span class="count" data-target="17">17</span></div><p>юристов в команде</p></div>
+    </div>
+    <div class="plat"><span>Wildberries</span><span>Ozon</span><span>Яндекс Маркет</span><span>Мегамаркет</span></div>
+    <div class="cta">
+      <button class="btn js-open">Получить бесплатную консультацию</button>
+      <p>Первая консультация и аудит штрафов бесплатно. Разберём ситуацию и подскажем, что можно сделать.</p>
+    </div>
+  </div>
+  <a class="di" href="#" target="_blank" rel="noopener"><b>Data Insight</b><span><strong>В карте «Экосистема электронной торговли»</strong>2024, 2025</span></a>
+</section>
+
+<div class="mm" id="mm" role="dialog" aria-label="Меню">
+  <div class="top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjEiIGhlaWdodD0iMzciIHZpZXdCb3g9IjAgMCAxMjEgMzciIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xMDEuOTM5IDkuMDE1NjJDOTUuNjg0IDkuMDE1NjIgOTAuNjEzMyAxNC4wODM3IDkwLjYxMzMgMjAuMzM2MkM5MC42MTMzIDI2LjU4ODggOTUuNjg0IDMxLjY2MjEgMTAxLjkzOSAzMS42NjIxQzEwOC4xOTQgMzEuNjYyMSAxMTMuMjYyIDI2LjU5NDEgMTEzLjI2MiAyMC4zMzYyQzExMy4yNjIgMTQuMDc4NCAxMDguMTkyIDkuMDE1NjIgMTAxLjkzOSA5LjAxNTYyWk0xMDEuOTM5IDI4LjUyMTJDOTcuNDE2OCAyOC41MjEyIDkzLjc1NjkgMjQuODU1OSA5My43NTY5IDIwLjMzNjJDOTMuNzU2OSAxNS44MTY1IDk3LjQxNjggMTIuMTUzOSAxMDEuOTM5IDEyLjE1MzlDMTA2LjQ2MiAxMi4xNTM5IDExMC4xMjQgMTUuODE2NSAxMTAuMTI0IDIwLjMzNjJDMTEwLjEyNCAyNC44NTU5IDEwNi40NTkgMjguNTIxMiAxMDEuOTM5IDI4LjUyMTJaIiBmaWxsPSJ3aGl0ZSI+PC9wYXRoPjxwYXRoIGQ9Ik01NS44NTUxIDBINTIuMjgwNEw1MC4xNDgzIDcuMDU2NDFINTIuMzA5Nkw1NS44NTUxIDBaIiBmaWxsPSIjRjA4QTE5Ij48L3BhdGg+PHBhdGggZD0iTTExLjc3MzEgMTguNzI2MkMxMC41ODA2IDE4LjQ5NDYgOS42NzI5NSAxOC4yOTc2IDkuMDQ3NDMgMTguMTM3OUM4LjQyMTkxIDE3Ljk3ODIgNy43MDMyMyAxNy43NTIgNi44ODg3MiAxNy40NjE4QzYuMDc0MjEgMTcuMTcxNyA1LjQ4NTk1IDE2LjgzNjMgNS4xMjM5NSAxNi40NTgzQzQuNzU5MjggMTYuMDgwNCA0LjU3ODI4IDE1LjYzMDUgNC41NzgyOCAxNS4xMDYxQzQuNTc4MjggMTQuMzc5NSA0Ljk5MzUyIDEzLjcyNDcgNS44MjEzNCAxMy4xNDQ0QzYuNjQ5MTYgMTIuNTY0MSA3LjgzMzY2IDEyLjI3MTMgOS4zNzQ4MyAxMi4yNzEzQzExLjI5NCAxMi4yNzEzIDEyLjgwMzIgMTIuODIyMyAxMy45MTA1IDEzLjkyN0MxNC40MDU2IDE0LjQyMjEgMTQuNzgzNiAxNC45NTk4IDE1LjA0NDUgMTUuNTRIMTguNzQ5N0MxOC40MDEgMTQuMzQ3NSAxNy44NDczIDEzLjI1ODkgMTcuMDk0IDEyLjI3MTNDMTUuMjA0MiAxMC4wOTEzIDEyLjYzMjkgOSA5LjM3NzQ5IDlDNi43NjA5NSA5IDQuNzI3MzQgOS41ODgyNiAzLjI3NCAxMC43NjQ4QzEuODIwNjcgMTEuOTQxMyAxLjA5NCAxMy4zODkzIDEuMDk0IDE1LjEwMzVDMS4wOTQgMTguMzg4MSAzLjQ5MjI3IDIwLjUyNTYgOC4yODg4MiAyMS41MTMxQzkuNDgxMyAyMS43NDczIDEwLjM4OSAyMS45NDE2IDExLjAxNDUgMjIuMTAxM0MxMS42NCAyMi4yNjEgMTIuMzU4NyAyMi40ODczIDEzLjE3MzIgMjIuNzc3NEMxMy45ODc3IDIzLjA2NzYgMTQuNTc2IDIzLjQwMyAxNC45MzggMjMuNzgwOUMxNS4zIDI0LjE1ODkgMTUuNDgzNiAyNC42MDg3IDE1LjQ4MzYgMjUuMTMzMUMxNS40ODM2IDI2LjA5MTQgMTUuMDM5MSAyNi44NzY2IDE0LjE1MjcgMjcuNDg4OEMxMy4yNjY0IDI4LjA5ODQgMTEuODkyOSAyOC40MDQ1IDEwLjAzMjMgMjguNDA0NUM3Ljk2Njc0IDI4LjQwNDUgNi4yODE4MyAyNy43NDk3IDQuOTc0ODkgMjYuNDQyN0M0LjQ1MDUyIDI1LjkxODMgNC4wMjk5NSAyNS4yNjYyIDMuNzEwNTQgMjQuNDgxSDBDMC40MDcyNTQgMjUuODQ2NSAxLjAxNjggMjcuMDUyMyAxLjgzMTMxIDI4LjEwMUMzLjc1MDQ3IDMwLjQ4MzMgNi40ODE0NiAzMS42NzU4IDEwLjAyNyAzMS42NzU4QzEyLjg0NTggMzEuNjc1OCAxNS4wNDE4IDMxLjA1MDMgMTYuNjA5NiAyOS44MDE5QzE4LjE4IDI4LjU1MzUgMTguOTY1MyAyNi45OTY0IDE4Ljk2NTMgMjUuMTM1OEMxOC45NjUzIDIxLjg1MTEgMTYuNTY3IDE5LjcxMzcgMTEuNzcwNCAxOC43MjYySDExLjc3MzFaIiBmaWxsPSJ3aGl0ZSI+PC9wYXRoPjxwYXRoIGQ9Ik01MS4yNTk1IDkuMDE1NjJDNDUuMDAxNiA5LjAxNTYyIDM5LjkzMzYgMTQuMDgzNyAzOS45MzM2IDIwLjMzODlDMzkuOTMzNiAyNi41OTQxIDQ1LjAwMTYgMzEuNjYyMSA1MS4yNTk1IDMxLjY2MjFDNTYuMTA5MyAzMS42NjIxIDYwLjI0NTcgMjguNjE0NCA2MS44NTg4IDI0LjMyNjNINTguNDA2NEM1Ny4wMDYzIDI2LjgyODMgNTQuMzMxMiAyOC41MjEyIDUxLjI1OTUgMjguNTIxMkM0Ny4wODMyIDI4LjUyMTIgNDMuNjQ2OCAyNS40MDE2IDQzLjE0MTEgMjEuMzY2M0g1OS4zNzUzVjIxLjM3NDNINjIuNTMyMkM2Mi41NjQxIDIxLjAzMzYgNjIuNTgwMSAyMC42ODc2IDYyLjU4MDEgMjAuMzM4OUM2Mi41ODAxIDE0LjA4MzcgNTcuNTEyMSA5LjAxNTYyIDUxLjI1OTUgOS4wMTU2MlpNNDMuMzAzNCAxOC40MTQ0QzQ0LjE2ODUgMTQuODIzNyA0Ny4zOTczIDEyLjE1MzkgNTEuMjU5NSAxMi4xNTM5QzU1LjEyMTggMTIuMTUzOSA1OC4zNDc5IDE0LjgyMzcgNTkuMjEzIDE4LjQxNDRINDMuMzAzNFoiIGZpbGw9IndoaXRlIj48L3BhdGg+PHBhdGggZD0iTTQxLjMyNDQgOS40MTE5MkgzNi4zMjgyTDI1LjE4NTkgMjAuMDEzOFYwLjAwNzgxMjVIMjEuODI0MVYzMS4yNzA2SDI1LjE4NTlWMjQuNzYyNUwyOC4zNDU1IDIxLjc1NzNMMzYuODYwNiAzMS4yNTczSDQxLjQ4NDFMMzAuODQyMyAxOS4zODNMNDEuMzI0NCA5LjQxMTkyWiIgZmlsbD0id2hpdGUiPjwvcGF0aD48cGF0aCBkPSJNNzIuOTU0MyAyOC4yNjMxTDY2LjA2MjkgOS4zNDU3SDYyLjQ4ODJMNzAuNDY1NiAzMS4yNDk2TDcwLjQ3MzUgMzEuMjcwOUg3MS44NTc3TDcxLjE2NTYgMzMuMTcxNEw3MC43NjEgMzQuMjgxNEw2OS4xOTU5IDM4LjU3NzVMNjguNDM5OSA0MC42NTM3SDcyLjAyTDcyLjc3NiAzOC41Nzc1TDcyLjk1NDMgMzguMDg1MUw3NC4zNDExIDM0LjI4MTRMNzQuNzQzMSAzMy4xNzY3TDc1LjQzNTEgMzEuMjcwOUw3NS40NDMxIDMxLjI0OTZMODMuNDIwNSA5LjM0NTdINzkuODQzTDcyLjk1NDMgMjguMjYzMVoiIGZpbGw9IndoaXRlIj48L3BhdGg+PHBhdGggZD0iTTg4LjQxNTMgMC4wMjkyOTY5SDg1LjA1MDhWMzEuMjQ5NUg4OC40MTUzVjAuMDI5Mjk2OVoiIGZpbGw9IndoaXRlIj48L3BhdGg+PC9zdmc+" alt="skéylo" style="height:24px"><button id="mmClose" aria-label="Закрыть меню">×</button></div>
+  <details><summary>С чем помогаем</summary><div id="mmList"></div></details>
+  <a href="#sudy">Решения судов</a><a href="#team">Команда</a><a href="#">О компании</a><a href="#materials">Полезные материалы</a><a href="#footer">Контакты</a>
+  <a href="tel:+79303333551">+7 (930) 333-35-51</a>
+  <button class="btn js-open">Бесплатная консультация</button>
+</div>
+
+<!-- ================= 2.3 ПЛИТКИ ================= -->
+<style>
+.tiles{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{display:flex;flex-direction:column;background:var(--soft);padding:24px 22px 20px;border-top:3px solid transparent;transition:border-color .2s,background .2s}
+.tile:hover{border-top-color:var(--o);background:#F1EFEA}
+.tile h3{font-size:19px;line-height:1.25;color:var(--ink);font-weight:700}
+.tile h3 a:hover{color:var(--od)}
+.tile p{margin-top:10px;font-size:14.5px;line-height:1.45;color:var(--mut);flex:1}
+.tile button{margin-top:18px;align-self:flex-start;background:none;border:0;font:700 14px Manrope,Arial,sans-serif;color:var(--od);cursor:pointer;padding:6px 0}
+.tile button:hover{text-decoration:underline}
+@media (max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.tiles{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="napravlenie">
+  <div class="wrap">
+    <h2>Решаем задачи селлеров на маркетплейсах</h2>
+    <p class="lead">Выберите свою ситуацию, и юрист разберёт её бесплатно.</p>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<!-- ================= 2.4 НАМ ДОВЕРЯЮТ ================= -->
+<style>
+.trust{background:var(--soft);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:26px 0}
+.trust .wrap{display:flex;align-items:center;gap:32px}
+.trust .lbl{font-size:13px;font-weight:600;color:var(--mut);flex:none;max-width:130px;line-height:1.3}
+.belt{overflow:hidden;flex:1}
+.track{display:flex;gap:16px}
+.track .ph{flex:1 1 0;height:52px}
+.belt{width:100%}
+@media (max-width:860px){.trust .wrap{flex-direction:column;align-items:flex-start;gap:14px}.trust .lbl{max-width:none}.track{width:max-content;animation:run 22s linear infinite}.track .ph{flex:0 0 130px}@keyframes run{to{transform:translateX(-50%)}}}
+</style>
+<section class="trust">
+  <div class="wrap">
+    <div class="lbl">Нам доверяют бренды и селлеры</div>
+    <div class="belt"><div class="track" id="track"></div></div>
+  </div>
+</section>
+
+<!-- ================= 2.5 РЕШЕНИЯ СУДОВ ================= -->
+<style>
+.sud-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.big{text-align:right}
+.big .num{font-size:52px;color:var(--o)}
+.big p{font-size:14px;color:var(--mut);max-width:260px;margin-left:auto}
+.filters{margin-top:34px;display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:600 14px Manrope,Arial,sans-serif;padding:10px 16px;border:1px solid var(--ln);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cases{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case{border:1px solid var(--ln);padding:22px;display:flex;flex-direction:column;background:#fff}
+.case h3{margin-top:12px;font-size:18px;line-height:1.3;color:var(--ink)}
+.case .sum{margin-top:10px;font-size:26px;font-weight:800;color:var(--ink);line-height:1.15}
+.case p{margin-top:10px;font-size:14.5px;line-height:1.45;flex:1}
+.case .ids{margin-top:14px;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px}
+.case .ids a{color:var(--od);text-decoration:underline}
+.plashka{margin-top:22px;background:var(--ink);color:#fff;padding:22px 26px;font-size:17px;line-height:1.45}
+.plashka b{color:var(--o)}
+.sud-cta{margin-top:26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sud-cta p{color:var(--mut);font-size:15px}
+@media (max-width:1000px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cases{grid-template-columns:1fr}.big{text-align:left}.big p{margin-left:0}.big .num{font-size:40px}.sud-cta .btn{width:100%;white-space:normal;height:auto;min-height:52px;padding:10px 16px}}
+</style>
+<section class="sec" id="sudy" style="padding-top:80px">
+  <div class="wrap">
+    <div class="sud-top">
+      <div><h2>Решения судов, а не обещания</h2><p class="lead">Каждое дело можно найти по номеру в картотеке арбитражных дел.</p></div>
+      <div class="big"><div class="num"><span class="count" data-target="520">520</span><em style="font-style:normal;font-size:28px;margin-left:6px">млн ₽</em></div><p>вернули селлерам через претензии и суды</p></div>
+    </div>
+    <div class="filters" id="filters" role="tablist"></div>
+    <div class="cases" id="cases"></div>
+    <div class="plashka">Потеря товара на Wildberries: ведём споры с общей суммой исков <b>более 450 млн ₽</b>, крупнейшее дело на <b>296 млн ₽</b>.</div>
+    <div class="sud-cta"><button class="btn js-open" data-topic="Похожий случай из решений судов">Обсудить свою ситуацию с юристом</button><p>Похожий случай? Юрист бесплатно оценит, есть ли шансы.</p></div>
+  </div>
+</section>
+
+<!-- ================= 2.6 УНИКАЛЬНЫЕ РЕШЕНИЯ ================= -->
+<style>
+.uniq{background:var(--soft)}
+.ugrid{margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ugrid div{background:#fff;padding:22px}
+.ugrid h3{margin-top:12px;font-size:17px;line-height:1.3;color:var(--ink)}
+.ugrid p{margin-top:8px;font-size:14px;line-height:1.45;color:var(--mut)}
+@media (max-width:1000px){.ugrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ugrid{grid-template-columns:1fr}}
+</style>
+<section class="sec uniq">
+  <div class="wrap">
+    <h2 style="font-size:32px">Уникальные решения</h2>
+    <p class="lead">Сопровождаем не только споры с площадками, но и крупные сделки, корпоративные и таможенные дела.</p>
+    <div class="ugrid" id="ugrid"></div>
+    <a class="more" href="#">Все кейсы →</a>
+  </div>
+</section>
+
+<!-- ================= 2.7 КОМАНДА ================= -->
+<style>
+.team-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.tgrid{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.person{display:flex;gap:18px;align-items:flex-start}
+.person .ph{width:96px;height:120px;flex:none;font-size:22px;font-weight:800;color:#b7b2a8}
+.person h3{font-size:18px;color:var(--ink);line-height:1.25}
+.person .role{font-size:14px;font-weight:700;color:var(--od);margin-top:4px}
+.person p{font-size:14px;line-height:1.45;color:var(--mut);margin-top:6px}
+.press{margin-top:44px;padding-top:24px;border-top:1px solid var(--ln);display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.press span{font-size:14px;color:var(--mut)}
+.press a{font-size:18px;font-weight:800;color:#9aa0a8;letter-spacing:.2px}
+.press a:hover{color:var(--ink)}
+@media (max-width:1000px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.tgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="team-top">
+      <div><h2>Кто будет вести ваше дело</h2><p class="lead">17 юристов. Ниже партнёры и руководители практик.</p></div>
+      <a class="btn btn--ghost" href="#">Вся команда</a>
+    </div>
+    <div class="tgrid" id="tgrid"></div>
+    <p class="note">Фото и состав карточек условные: финальный список даст Ирина, фото возьмём с текущего сайта.</p>
+    <div class="press"><span>О нас писали:</span><a href="#" target="_blank" rel="noopener">РБК Pro</a><a href="#" target="_blank" rel="noopener">Клерк</a><a href="#" target="_blank" rel="noopener">RB.ru</a><a href="#" target="_blank" rel="noopener">E-xecutive</a></div>
+  </div>
+</section>
+
+<!-- ================= 2.8 ОТЗЫВЫ ================= -->
+<style>
+.rev{background:var(--soft)}
+.rgrid{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.r{background:#fff;padding:26px;display:flex;flex-direction:column}
+.r b{font-size:19px;line-height:1.3;color:var(--ink)}
+.r q{display:block;margin-top:14px;font-size:15px;line-height:1.55;flex:1;quotes:"«" "»"}
+.r .who{margin-top:18px;font-size:14px;font-weight:700;color:var(--ink)}
+.r .who small{display:block;font-weight:500;color:var(--mut)}
+.r button{margin-top:14px;align-self:flex-start;background:none;border:0;font:600 13px Manrope,Arial,sans-serif;color:var(--od);cursor:pointer;padding:4px 0}
+@media (max-width:900px){.rgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec rev" id="otzyvy">
+  <div class="wrap">
+    <h2>Что говорят клиенты</h2>
+    <div class="rgrid" id="rgrid"></div>
+    <a class="more" href="#" target="_blank" rel="noopener">Все отзывы на Яндекс Картах ↗</a>
+  </div>
+</section>
+
+<!-- ================= 2.9 ШАБЛОНЫ ВОЗРАЖЕНИЙ ================= -->
+<style>
+.tpl{background:var(--o);color:#fff;padding:64px 0}
+.tpl .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center}
+.tpl h2{color:#fff}
+.tpl p{margin-top:14px;font-size:17px;line-height:1.5;color:rgba(255,255,255,.92)}
+.tpl .dl{margin-top:16px;background:rgba(0,0,0,.14);padding:12px 16px;font-size:14.5px;font-weight:600}
+.tpl .side{background:#fff;color:var(--ink);padding:28px}
+.tpl .side .btn{width:100%;background:var(--ink)}
+.tpl .side .btn:hover{background:#000}
+.tpl .side p{color:var(--mut);font-size:14.5px;margin-top:14px}
+.tpl .side p button{background:none;border:0;font:inherit;color:var(--od);text-decoration:underline;cursor:pointer;padding:0}
+@media (max-width:860px){.tpl .wrap{grid-template-columns:1fr}}
+</style>
+<section class="tpl">
+  <div class="wrap">
+    <div>
+      <h2>20+ бесплатных шаблонов возражений Wildberries</h2>
+      <p>Штрафы за габариты, переплаты по логистике и хранению, подмены, компенсации, приёмка. Скопируйте, подставьте свои данные и отправьте в поддержку WB.</p>
+      <div class="dl">Возражение на финансовый отчёт подаётся в течение 14 дней с даты публикации, на замер габаритов — в течение 7 дней.</div>
+    </div>
+    <div class="side">
+      <a class="btn" href="#">Открыть шаблоны</a>
+      <p>WB отказал в возражении? <button class="js-open" data-topic="Отказ WB в возражении">Юрист подготовит претензию и иск.</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2.10 ПОЛЕЗНЫЕ МАТЕРИАЛЫ ================= -->
+<style>
+.mgrid{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.m .ph{aspect-ratio:16/10}
+.m time{display:block;margin-top:14px;font-size:13px;color:var(--mut)}
+.m h3{margin-top:6px;font-size:18px;line-height:1.35;color:var(--ink)}
+.m:hover h3{color:var(--od)}
+@media (max-width:900px){.mgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="materials">
+  <div class="wrap">
+    <div class="team-top">
+      <div><h2>Полезные материалы</h2><p class="lead">Разборы новых правил маркетплейсов, судебной практики и налогов для селлеров.</p></div>
+      <a class="btn btn--ghost" href="#">Все материалы</a>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<!-- ================= 2.11 ФОРМА ЗАЯВКИ ================= -->
+<style>
+.lf{background:var(--ink);color:#fff}
+.lf .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.lf h2{color:#fff}
+.lf .lead{color:var(--dmut)}
+.lf .risk{margin-top:18px;font-size:15px;color:#fff;border-left:3px solid var(--o);padding-left:14px}
+.form{background:#fff;color:var(--ink);padding:30px}
+.form h3{font-size:24px;line-height:1.2}
+.form .fl{margin-top:8px;font-size:14px;color:#555}
+.topic{display:none;margin-top:12px;background:#FDF0E1;color:var(--od);font-size:13px;font-weight:700;padding:8px 10px}
+.field{margin-top:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field label i{font-style:normal;color:#999;font-weight:500}
+.field input,.field textarea{width:100%;font:16px Manrope,Arial,sans-serif;padding:12px;border:1px solid #cfd3da;outline:none;background:#fff;color:var(--ink)}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--o)}
+.field.err input,.field.err textarea{border-color:#E02424}
+.error{display:none;color:#E02424;font-size:12.5px;margin-top:5px}
+.field.err .error{display:block}
+.check{margin-top:16px;display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;cursor:pointer}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--o);flex:none}
+.check a{color:var(--od);text-decoration:underline}
+.check.err .t{color:#E02424}
+.form .btn{width:100%;height:52px;font-size:16px;margin-top:20px}
+.summary{display:none;margin-top:10px;font-size:13px;color:#E02424;text-align:center}
+.summary.show{display:block}
+.thanks{display:none;text-align:center;padding:40px 0 20px}
+.thanks b{display:block;font-size:22px;margin-bottom:8px}
+.under{margin-top:14px;font-size:13px;color:var(--mut);text-align:center}
+.under a{color:var(--od);text-decoration:underline}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal .form{width:100%;max-width:460px;max-height:94vh;overflow:auto;position:relative}
+.close{position:absolute;right:12px;top:8px;background:none;border:0;font-size:28px;cursor:pointer;color:#888;width:44px;height:44px}
+@media (max-width:860px){.lf .wrap{grid-template-columns:1fr;gap:28px}.form{padding:22px}}
+</style>
+<section class="sec lf" id="form">
+  <div class="wrap">
+    <div>
+      <h2>Расскажите, что случилось</h2>
+      <p class="lead">Юрист посмотрит и ответит в течение рабочего дня. Первый разбор бесплатный.</p>
+      <p class="risk">Оценим перспективы, сроки и стоимость до начала работы.</p>
+    </div>
+    <div>
+      <form class="form js-form" novalidate></form>
+      <p class="under" style="color:var(--dmut)">Бесплатные <a href="#">шаблоны возражений Wildberries</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2.12 ФУТЕР ================= -->
+<style>
+.ft{background:#0E0F12;color:var(--dmut);padding:48px 0 26px;font-size:14px}
+.ft-top{display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--dline)}
+.ft-top .logo img{height:28px}
+.ft-top nav{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;color:#fff;font-weight:500}
+.ft-top nav a:hover{color:var(--o)}
+.ft-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:40px;padding:30px 0}
+.ft h4{color:#fff;font-size:14px;margin-bottom:12px}
+.ft-dirs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.ft-dirs a,.ft-col a{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft-dirs a:hover,.ft-col a:hover{color:var(--o)}
+.ft-col a{margin-bottom:8px}
+.ft .ph-big{color:#fff;font-size:20px;font-weight:700;display:block;margin-bottom:6px}
+.ft .icons{display:flex;gap:8px;margin:8px 0 16px;flex-wrap:wrap}
+.ft .icons a{border:1px solid var(--dline);padding:6px 10px;font-size:12px;font-weight:700;color:#fff}
+.ft .icons a:hover{border-color:var(--o)}
+.ft-bot{padding-top:20px;border-top:1px solid var(--dline);font-size:12px;line-height:1.7;display:flex;flex-wrap:wrap;gap:4px 16px}
+.ft-bot a{text-decoration:underline}
+@media (max-width:900px){.ft-grid{grid-template-columns:1fr;gap:26px}.ft-top nav{margin-left:0}.ft-dirs{grid-template-columns:1fr}}
+</style>
+<footer class="ft" id="footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <a href="#top" class="logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjEiIGhlaWdodD0iMzciIHZpZXdCb3g9IjAgMCAxMjEgMzciIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xMDEuOTM5IDkuMDE1NjJDOTUuNjg0IDkuMDE1NjIgOTAuNjEzMyAxNC4wODM3IDkwLjYxMzMgMjAuMzM2MkM5MC42MTMzIDI2LjU4ODggOTUuNjg0IDMxLjY2MjEgMTAxLjkzOSAzMS42NjIxQzEwOC4xOTQgMzEuNjYyMSAxMTMuMjYyIDI2LjU5NDEgMTEzLjI2MiAyMC4zMzYyQzExMy4yNjIgMTQuMDc4NCAxMDguMTkyIDkuMDE1NjIgMTAxLjkzOSA5LjAxNTYyWk0xMDEuOTM5IDI4LjUyMTJDOTcuNDE2OCAyOC41MjEyIDkzLjc1NjkgMjQuODU1OSA5My43NTY5IDIwLjMzNjJDOTMuNzU2OSAxNS44MTY1IDk3LjQxNjggMTIuMTUzOSAxMDEuOTM5IDEyLjE1MzlDMTA2LjQ2MiAxMi4xNTM5IDExMC4xMjQgMTUuODE2NSAxMTAuMTI0IDIwLjMzNjJDMTEwLjEyNCAyNC44NTU5IDEwNi40NTkgMjguNTIxMiAxMDEuOTM5IDI4LjUyMTJaIiBmaWxsPSJ3aGl0ZSI+PC9wYXRoPjxwYXRoIGQ9Ik01NS44NTUxIDBINTIuMjgwNEw1MC4xNDgzIDcuMDU2NDFINTIuMzA5Nkw1NS44NTUxIDBaIiBmaWxsPSIjRjA4QTE5Ij48L3BhdGg+PHBhdGggZD0iTTExLjc3MzEgMTguNzI2MkMxMC41ODA2IDE4LjQ5NDYgOS42NzI5NSAxOC4yOTc2IDkuMDQ3NDMgMTguMTM3OUM4LjQyMTkxIDE3Ljk3ODIgNy43MDMyMyAxNy43NTIgNi44ODg3MiAxNy40NjE4QzYuMDc0MjEgMTcuMTcxNyA1LjQ4NTk1IDE2LjgzNjMgNS4xMjM5NSAxNi40NTgzQzQuNzU5MjggMTYuMDgwNCA0LjU3ODI4IDE1LjYzMDUgNC41NzgyOCAxNS4xMDYxQzQuNTc4MjggMTQuMzc5NSA0Ljk5MzUyIDEzLjcyNDcgNS44MjEzNCAxMy4xNDQ0QzYuNjQ5MTYgMTIuNTY0MSA3LjgzMzY2IDEyLjI3MTMgOS4zNzQ4MyAxMi4yNzEzQzExLjI5NCAxMi4yNzEzIDEyLjgwMzIgMTIuODIyMyAxMy45MTA1IDEzLjkyN0MxNC40MDU2IDE0LjQyMjEgMTQuNzgzNiAxNC45NTk4IDE1LjA0NDUgMTUuNTRIMTguNzQ5N0MxOC40MDEgMTQuMzQ3NSAxNy44NDczIDEzLjI1ODkgMTcuMDk0IDEyLjI3MTNDMTUuMjA0MiAxMC4wOTEzIDEyLjYzMjkgOSA5LjM3NzQ5IDlDNi43NjA5NSA5IDQuNzI3MzQgOS41ODgyNiAzLjI3NCAxMC43NjQ4QzEuODIwNjcgMTEuOTQxMyAxLjA5NCAxMy4zODkzIDEuMDk0IDE1LjEwMzVDMS4wOTQgMTguMzg4MSAzLjQ5MjI3IDIwLjUyNTYgOC4yODg4MiAyMS41MTMxQzkuNDgxMyAyMS43NDczIDEwLjM4OSAyMS45NDE2IDExLjAxNDUgMjIuMTAxM0MxMS42NCAyMi4yNjEgMTIuMzU4NyAyMi40ODczIDEzLjE3MzIgMjIuNzc3NEMxMy45ODc3IDIzLjA2NzYgMTQuNTc2IDIzLjQwMyAxNC45MzggMjMuNzgwOUMxNS4zIDI0LjE1ODkgMTUuNDgzNiAyNC42MDg3IDE1LjQ4MzYgMjUuMTMzMUMxNS40ODM2IDI2LjA5MTQgMTUuMDM5MSAyNi44NzY2IDE0LjE1MjcgMjcuNDg4OEMxMy4yNjY0IDI4LjA5ODQgMTEuODkyOSAyOC40MDQ1IDEwLjAzMjMgMjguNDA0NUM3Ljk2Njc0IDI4LjQwNDUgNi4yODE4MyAyNy43NDk3IDQuOTc0ODkgMjYuNDQyN0M0LjQ1MDUyIDI1LjkxODMgNC4wMjk5NSAyNS4yNjYyIDMuNzEwNTQgMjQuNDgxSDBDMC40MDcyNTQgMjUuODQ2NSAxLjAxNjggMjcuMDUyMyAxLjgzMTMxIDI4LjEwMUMzLjc1MDQ3IDMwLjQ4MzMgNi40ODE0NiAzMS42NzU4IDEwLjAyNyAzMS42NzU4QzEyLjg0NTggMzEuNjc1OCAxNS4wNDE4IDMxLjA1MDMgMTYuNjA5NiAyOS44MDE5QzE4LjE4IDI4LjU1MzUgMTguOTY1MyAyNi45OTY0IDE4Ljk2NTMgMjUuMTM1OEMxOC45NjUzIDIxLjg1MTEgMTYuNTY3IDE5LjcxMzcgMTEuNzcwNCAxOC43MjYySDExLjc3MzFaIiBmaWxsPSJ3aGl0ZSI+PC9wYXRoPjxwYXRoIGQ9Ik01MS4yNTk1IDkuMDE1NjJDNDUuMDAxNiA5LjAxNTYyIDM5LjkzMzYgMTQuMDgzNyAzOS45MzM2IDIwLjMzODlDMzkuOTMzNiAyNi41OTQxIDQ1LjAwMTYgMzEuNjYyMSA1MS4yNTk1IDMxLjY2MjFDNTYuMTA5MyAzMS42NjIxIDYwLjI0NTcgMjguNjE0NCA2MS44NTg4IDI0LjMyNjNINTguNDA2NEM1Ny4wMDYzIDI2LjgyODMgNTQuMzMxMiAyOC41MjEyIDUxLjI1OTUgMjguNTIxMkM0Ny4wODMyIDI4LjUyMTIgNDMuNjQ2OCAyNS40MDE2IDQzLjE0MTEgMjEuMzY2M0g1OS4zNzUzVjIxLjM3NDNINjIuNTMyMkM2Mi41NjQxIDIxLjAzMzYgNjIuNTgwMSAyMC42ODc2IDYyLjU4MDEgMjAuMzM4OUM2Mi41ODAxIDE0LjA4MzcgNTcuNTEyMSA5LjAxNTYyIDUxLjI1OTUgOS4wMTU2MlpNNDMuMzAzNCAxOC40MTQ0QzQ0LjE2ODUgMTQuODIzNyA0Ny4zOTczIDEyLjE1MzkgNTEuMjU5NSAxMi4xNTM5QzU1LjEyMTggMTIuMTUzOSA1OC4zNDc5IDE0LjgyMzcgNTkuMjEzIDE4LjQxNDRINDMuMzAzNFoiIGZpbGw9IndoaXRlIj48L3BhdGg+PHBhdGggZD0iTTQxLjMyNDQgOS40MTE5MkgzNi4zMjgyTDI1LjE4NTkgMjAuMDEzOFYwLjAwNzgxMjVIMjEuODI0MVYzMS4yNzA2SDI1LjE4NTlWMjQuNzYyNUwyOC4zNDU1IDIxLjc1NzNMMzYuODYwNiAzMS4yNTczSDQxLjQ4NDFMMzAuODQyMyAxOS4zODNMNDEuMzI0NCA5LjQxMTkyWiIgZmlsbD0id2hpdGUiPjwvcGF0aD48cGF0aCBkPSJNNzIuOTU0MyAyOC4yNjMxTDY2LjA2MjkgOS4zNDU3SDYyLjQ4ODJMNzAuNDY1NiAzMS4yNDk2TDcwLjQ3MzUgMzEuMjcwOUg3MS44NTc3TDcxLjE2NTYgMzMuMTcxNEw3MC43NjEgMzQuMjgxNEw2OS4xOTU5IDM4LjU3NzVMNjguNDM5OSA0MC42NTM3SDcyLjAyTDcyLjc3NiAzOC41Nzc1TDcyLjk1NDMgMzguMDg1MUw3NC4zNDExIDM0LjI4MTRMNzQuNzQzMSAzMy4xNzY3TDc1LjQzNTEgMzEuMjcwOUw3NS40NDMxIDMxLjI0OTZMODMuNDIwNSA5LjM0NTdINzkuODQzTDcyLjk1NDMgMjguMjYzMVoiIGZpbGw9IndoaXRlIj48L3BhdGg+PHBhdGggZD0iTTg4LjQxNTMgMC4wMjkyOTY5SDg1LjA1MDhWMzEuMjQ5NUg4OC40MTUzVjAuMDI5Mjk2OVoiIGZpbGw9IndoaXRlIj48L3BhdGg+PC9zdmc+" alt="skéylo"><span>юристы для селлеров маркетплейсов</span></a>
+      <nav><a href="#sudy">Решения судов</a><a href="#team">Команда</a><a href="#">О компании</a><a href="#otzyvy">Отзывы</a><a href="#materials">Полезные материалы</a><a href="#">Шаблоны возражений</a><a href="#footer">Контакты</a></nav>
+    </div>
+    <div class="ft-grid">
+      <div><h4>Направления</h4><div class="ft-dirs" id="ftDirs"></div></div>
+      <div class="ft-col">
+        <h4>Контакты</h4>
+        <a class="ph-big" href="tel:+79303333551">+7 (930) 333-35-51</a>
+        <a href="mailto:info@skeylo.ru">info@skeylo.ru</a>
+        <span>Работаем по всей России</span>
+        <h4 style="margin-top:18px">Написать нам в мессенджеры</h4>
+        <div class="icons"><a href="#" target="_blank" rel="noopener">Telegram</a><a href="#" target="_blank" rel="noopener">MAX</a></div>
+      </div>
+      <div class="ft-col">
+        <h4>Наши соцсети</h4>
+        <div class="icons"><a href="#" target="_blank" rel="noopener">Telegram</a><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">VK</a><a href="#" target="_blank" rel="noopener">YouTube</a><a href="#" target="_blank" rel="noopener">Rutube</a></div>
+        <h4>Блоги</h4>
+        <div class="icons"><a href="#" target="_blank" rel="noopener">VC</a><a href="#" target="_blank" rel="noopener">Дзен</a><a href="#" target="_blank" rel="noopener">Закон.ру</a><a href="#" target="_blank" rel="noopener">Хабр</a><a href="#" target="_blank" rel="noopener">Клерк</a></div>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 Skeylo</span><span>ИП Егиазарян Эмиля Арменовна · ИНН 366230784533 · ОГРНИП 322366800061725</span>
+      <a href="#">Политика конфиденциальности</a><a href="#">Договор оферты</a><a href="#" id="cookieLink">Настройки cookie</a>
+    </div>
+  </div>
+</footer>
+
+<!-- модальная форма -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Заявка юристу">
+  <form class="form js-form" novalidate data-modal="1"></form>
+</div>
+
+<!-- кнопка «наверх» -->
+<style>
+.up{position:fixed;right:20px;bottom:20px;z-index:45;width:48px;height:48px;border-radius:50%;background:var(--o);color:#fff;border:0;font-size:20px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:.2s}
+.up.show{opacity:1;visibility:visible}
+.up:hover{background:var(--od)}
+.demo{position:fixed;left:16px;bottom:16px;z-index:44;background:#fff;color:var(--ink);font-size:13px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.3);max-width:300px}
+.demo b{display:block;font-size:12px;color:#888;margin-bottom:8px}
+.demo button{font:600 13px Manrope,Arial,sans-serif;border:1px solid #d6d9df;background:#f6f7f9;padding:7px 10px;cursor:pointer;margin:0 6px 6px 0;color:var(--ink)}
+.demo small{display:block;color:#777;line-height:1.35}
+.demo .x{position:absolute;right:4px;top:0;border:0;background:none;font-size:20px;color:#999;margin:0;padding:4px}
+@media (max-width:860px){.demo{display:none}}
+</style>
+<button class="up" id="up" aria-label="Наверх">↑</button>
+<div class="demo" id="demo">
+  <button class="x" aria-label="Скрыть панель" onclick="this.parentElement.remove()">×</button>
+  <b>Панель макета</b>
+  <button id="replay">↻ Повторить счётчик</button><button id="botview">Как видит бот</button>
+  <small id="botnote">На сайте этой панели не будет. В коде страницы стоят итоговые цифры, скрипт только проигрывает эффект.</small>
+</div>
+
+<script>
+{
+const D=[
+ ['Штраф от маркетплейса','/napravlenie/spory-s-marketplejsami/shtrafy/','новая страница'],
+ ['Потеряли ваш товар','/napravlenie/spory-s-marketplejsami/sud/','новая страница'],
+ ['Нужен товарный знак','/napravlenie/patentnoe-byuro-registracziya-tovarnyh-znakov/',''],
+ ['Споры о бренде и копиях','/napravlenie/spory-s-marketplejsami/zashchita-brenda/','новая страница'],
+ ['Налоговые споры','/napravlenie/nalogovoe-pravo/',''],
+ ['Банкротство бизнеса','/napravlenie/bankrotstvo/','после запуска'],
+ ['Договоры, импорт и ВЭД','/napravlenie/mezhdunarodnoe-pravo-soprovozhdenie-ved/',''],
+ ['Юридическое сопровождение бизнеса','/napravlenie/kommercheskoe-pravo/soprovozhdenie-biznesa/','новая страница'],
+ ['Судебные споры','/napravlenie/sudebnye-spory/','']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('ddm').innerHTML=D.map(d=>`<a href="#napravlenie" role="menuitem" title="${esc(d[1])}">${esc(d[0])}</a>`).join('');
+document.getElementById('mmList').innerHTML=D.map(d=>`<a href="#napravlenie">${esc(d[0])}</a>`).join('');
+
+/* выпадающее меню: наведение на десктопе, клик и клавиатура */
+const dd=document.getElementById('dd'),ddb=dd.querySelector('button');
+let t; const setOpen=o=>{dd.classList.toggle('open',o);ddb.setAttribute('aria-expanded',o)};
+dd.addEventListener('mouseenter',()=>{clearTimeout(t);setOpen(true)});
+dd.addEventListener('mouseleave',()=>{t=setTimeout(()=>setOpen(false),180)});
+ddb.addEventListener('click',()=>setOpen(!dd.classList.contains('open')));
+document.addEventListener('click',e=>{if(!dd.contains(e.target))setOpen(false)});
+dd.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(false);ddb.focus()}});
+dd.querySelectorAll('.ddm a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+
+const mm=document.getElementById('mm');
+document.getElementById('burger').onclick=()=>mm.classList.add('open');
+document.getElementById('mmClose').onclick=()=>mm.classList.remove('open');
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+/* плитки */
+const T=[
+ ['Штраф от маркетплейса','Габариты, подмена, самовыкупы, маркировка. Оспорим штраф Wildberries или Ozon претензией или в суде.'],
+ ['Потеряли ваш товар','Утрата на складе, пожар, обезличка. Взыщем полную стоимость.'],
+ ['Нужен товарный знак','Проверим название, зарегистрируем знак и промышленный образец.'],
+ ['Споры о бренде и копиях','Пришла претензия правообладателя или конкуренты копируют ваш товар. Защитим в суде и на площадке.'],
+ ['Налоговые споры селлеров','Оспорим доначисления и штрафы ФНС на проверке и в суде. Выстроим налоговую схему без риска дробления бизнеса.'],
+ ['Банкротство селлеров','Найдём выход из кризиса, проведём процедуру и защитим собственника от личной ответственности.'],
+ ['Договоры, импорт и ВЭД','Поставки в сети, договоры с фабриками, импорт и таможня, споры о стоимости и происхождении товара.'],
+ ['Юридическое сопровождение бизнеса','Постоянное сопровождение: оферта, персональные данные, маркировка рекламы, договоры с подрядчиками.']
+];
+document.getElementById('tiles').innerHTML=T.map(x=>`<div class="tile"><h3><a href="#">${esc(x[0])}</a></h3><p>${esc(x[1])}</p><button class="js-open" data-topic="${esc(x[0])}">Бесплатная консультация →</button></div>`).join('');
+
+/* логотипы (заглушки) */
+const L=Array.from({length:8},(_,i)=>`<div class="ph">логотип ${i+1}</div>`).join('');
+document.getElementById('track').innerHTML=L;
+if(matchMedia('(max-width:860px)').matches) document.getElementById('track').innerHTML=L+L;
+
+/* решения судов */
+const C=[
+ ['Штрафы','Штрафы WB за габариты','15 000 000+ ₽','Вернули селлерам штрафы за «занижение габаритов» по четырём делам: 5, 3, 12 и 1,1 млн ₽.','А41-57032/2024, А41-64625/2024, А41-62944/2024, А41-68853/2024'],
+ ['Штрафы','Штрафы WB за самовыкупы','4 000 000+ ₽','После аудита и досудебной претензии взыскали штрафы через суд.','А41-4754/2024, А41-30065/2024'],
+ ['Удержания','Ozon: плата за размещение','≈ 5 000 000 ₽','Ozon больше года применял новые тарифы к старым поставкам, в нарушение оферты. Суд вернул разницу.','А40-248534/2024'],
+ ['Удержания','WB: логистика, хранение, приёмка','3 000 000+ ₽','Суд подтвердил, что нарушений у продавцов не было и удержания безосновательны.','А41-82363/2024, А41-31161/2024'],
+ ['Потеря товара','Товар сгорел на складе','Полная стоимость','Взыскали стоимость товара по рыночной розничной цене, а не по себестоимости.','А41-64014/2024'],
+ ['Блокировки','Мегамаркет заблокировал кабинет','613 874 ₽','Взыскали деньги за проданный товар, которые площадка удерживала после блокировки.','А40-233607/2024'],
+ ['Блокировки','Блокировка карточек WB','≈ 1 200 000 ₽','Доказали, что блокировка неправомерна, и взыскали логистику и хранение возвращённого товара.','А41-96497/2024'],
+ ['Товарные знаки','Иск патентного тролля','Отказ в иске на 2 млн ₽','Суд отказал во взыскании компенсации за нарушение исключительных прав.','А84-12487/2023'],
+ ['Товарные знаки','Иск на 23 млн ₽ по товарному знаку','Недобросовестная конкуренция','Действия истца признали недобросовестной конкуренцией: знак был зарегистрирован на чужой бренд.','А41-41435/2023, СИП-233/2024']
+];
+const F=['Все','Штрафы','Удержания','Потеря товара','Блокировки','Товарные знаки'];
+const fEl=document.getElementById('filters'),cEl=document.getElementById('cases');
+function renderCases(f){
+  fEl.innerHTML=F.map(x=>`<button role="tab" aria-selected="${x===f}" class="${x===f?'on':''}">${esc(x)}</button>`).join('');
+  cEl.innerHTML=C.filter(c=>f==='Все'||c[0]===f).map(c=>`<article class="case"><span class="tag" style="align-self:flex-start">${esc(c[0])}</span><h3>${esc(c[1])}</h3><div class="sum">${esc(c[2])}</div><p>${esc(c[3])}</p><div class="ids">${c[4].split(', ').map(n=>`<a href="https://kad.arbitr.ru/" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div></article>`).join('');
+}
+fEl.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')renderCases(e.target.textContent)});
+renderCases('Все');
+
+/* уникальные решения */
+const U=[['Сделки с ритейлом','Поставки в «Ашан»','Сопроводили договор поставки производителя бытовой химии с федеральной сетью, сняли правовые и коммерческие риски.'],['Сделки с ритейлом','Сделка с Familia','Согласовали ключевые условия договора с крупнейшим off-price ритейлером и защитили интересы поставщика.'],['Корпоративное право','Реорганизация при конфликте партнёров','Разделили оптово-розничную компанию между участниками без остановки бизнеса.'],['Таможня','Контрафакт на границе','Выявили и пресекли каналы ввоза подделок в РФ. Дела А56-100372/2022, А56-112453/2022.']];
+document.getElementById('ugrid').innerHTML=U.map(u=>`<div><span class="tag">${esc(u[0])}</span><h3>${esc(u[1])}</h3><p>${esc(u[2])}</p></div>`).join('');
+
+/* команда */
+const P=[['Ирина Проскурина','Партнёр','Товарные знаки, защита от контрафакта, недобросовестная конкуренция'],['Эмиля Егиазарян','Партнёр','Корпоративное право, налоги'],['Валерия Малыхина','Руководитель практики','Споры с маркетплейсами, арбитраж'],['Елизавета Тишина','Руководитель практики','Споры с маркетплейсами, договоры'],['Ирина Перехрест','Руководитель проектов','Споры с маркетплейсами, арбитраж'],['Анастасия Некрасова','Руководитель практики','Товарные знаки, защита от контрафакта']];
+document.getElementById('tgrid').innerHTML=P.map(p=>`<div class="person"><div class="ph">${esc(p[0].split(' ').map(w=>w[0]).join(''))}</div><div><h3>${esc(p[0])}</h3><div class="role">${esc(p[1])}</div><p>${esc(p[2])}</p></div></div>`).join('');
+
+/* отзывы */
+const R=[['Штрафы WB за габариты на 1,3 млн ₽','Сначала пытались решить сами, но безуспешно. Решили оспаривать в суде, я обзванивала юридические фирмы, с вами с первого разговора стало понятно…','Oksik','селлер Wildberries'],['Штрафы WB на 500 тыс. ₽ взысканы','Профессионально и чётко сопроводили процесс: от досудебной претензии и суда в упрощённом порядке до получения денег.','Зараф Мизитко','селлер Wildberries'],['Продажи восстановлены, штрафа нет','Конкурент зарегистрировал патент на товар общего спроса и заблокировал всем карточки. Удалось возобновить продажи и избежать штрафа.','Milky Way','интеллектуальная собственность']];
+document.getElementById('rgrid').innerHTML=R.map(r=>`<div class="r"><b>${esc(r[0])}</b><q>${esc(r[1])}</q><div class="who">${esc(r[2])}<small>${esc(r[3])}</small></div><button type="button">Читать отзыв полностью</button></div>`).join('');
+
+/* материалы (реальные последние статьи с /novosti/) */
+const M=[['Маркетплейсы и защита прав правообладателей: что делать продавцу и как избежать убытков','03.07.2025'],['Нелегальный ввоз товаров: риски, штрафы и уголовная ответственность для бизнеса в 2025 году','03.07.2025'],['Как платить налоги с маркетплейсов: обзор режимов и порядок расчётов','03.07.2025']];
+document.getElementById('mgrid').innerHTML=M.map(m=>`<a class="m" href="#"><div class="ph">картинка статьи</div><time>${esc(m[1])}</time><h3>${esc(m[0])}</h3></a>`).join('');
+
+/* футер: направления */
+const FD=[['Споры с маркетплейсами',''],['Товарные знаки',''],['Интеллектуальная собственность',''],['Налоговые споры',''],['Судебные споры',''],['Договорная работа',''],['Банкротство бизнеса',''],['Договоры, импорт и ВЭД',''],['Юридическое сопровождение бизнеса','']];
+document.getElementById('ftDirs').innerHTML=FD.map(d=>`<a href="#">${esc(d[0])}</a>`).join('');
+
+/* формы */
+const formHTML=`<div class="fb">
+ <h3>Расскажите, что случилось</h3><p class="fl">Оценим перспективы, сроки и стоимость до начала работы.</p>
+ <div class="topic"></div>
+ <div class="field" data-f="name"><label>Имя</label><input type="text" autocomplete="name"><div class="error"></div></div>
+ <div class="field" data-f="phone"><label>Телефон</label><input type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel"><div class="error"></div></div>
+ <div class="field" data-f="brand"><label>Название бренда или магазина <i>(необязательно)</i></label><input type="text"></div>
+ <div class="field" data-f="text"><label>Опишите проблему</label><textarea placeholder="Например: WB удержал 340 000 ₽ штрафа за габариты в октябре"></textarea><div class="error"></div></div>
+ <label class="check" data-f="agree"><input type="checkbox"><span class="t">Даю согласие на обработку персональных данных и ознакомлен(а) с <a href="#">Политикой обработки персональных данных</a></span></label>
+ <div class="error agree-err" style="margin-left:28px"></div>
+ <button class="btn" type="submit">Отправить юристу</button>
+ <div class="summary">Проверьте поля, выделенные красным</div>
+</div><div class="thanks"><b>Спасибо!</b>Юрист свяжется с вами в течение рабочего дня.</div>`;
+
+document.querySelectorAll('.js-form').forEach(form=>{
+  form.innerHTML=(form.dataset.modal?'<button type="button" class="close" aria-label="Закрыть">×</button>':'')+formHTML;
+  if(!form.dataset.modal){form.querySelector('h3').remove();form.querySelector('.fl').remove();}
+  const q=s=>form.querySelector(s), inp=k=>q(`[data-f="${k}"] input, [data-f="${k}"] textarea`);
+  const ph=inp('phone');
+  ph.addEventListener('focus',()=>{if(!ph.value)ph.value='+7 '});
+  ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(/^[78]/.test(d))d=d.slice(1);d=d.slice(0,10);let s='+7 ';if(d.length)s+='('+d.slice(0,3);if(d.length>=3)s+=') '+d.slice(3,6);if(d.length>=6)s+='-'+d.slice(6,8);if(d.length>=8)s+='-'+d.slice(8,10);ph.value=s;check('phone',false)});
+  const rules={
+    name:()=>inp('name').value.trim()?'':'Введите имя',
+    phone:()=>{const n=ph.value.replace(/\D/g,'').replace(/^7/,'').length;return n===0?'Укажите телефон':n<10?'Проверьте номер: нужно 10 цифр после +7':''},
+    text:()=>inp('text').value.trim()?'':'Опишите проблему',
+    agree:()=>inp('agree').checked?'':'Подтвердите согласие на обработку персональных данных'
+  };
+  const touched={};
+  function check(k,force){
+    if(!force&&!touched[k])return true;
+    const msg=rules[k]();
+    if(k==='agree'){q('[data-f="agree"]').classList.toggle('err',!!msg);const e=q('.agree-err');e.textContent=msg;e.style.display=msg?'block':'none'}
+    else{const f=q(`[data-f="${k}"]`);f.classList.toggle('err',!!msg);if(msg)f.querySelector('.error').textContent=msg}
+    if(!Object.keys(rules).some(r=>touched[r]&&rules[r]()))q('.summary').classList.remove('show');
+    return !msg;
+  }
+  ['name','phone','text'].forEach(k=>{const el=inp(k);el.addEventListener('blur',()=>{touched[k]=true;check(k,true)});el.addEventListener('input',()=>check(k,false))});
+  inp('agree').addEventListener('change',()=>{touched.agree=true;check('agree',true)});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();Object.keys(rules).forEach(k=>touched[k]=true);
+    const bad=Object.keys(rules).filter(k=>!check(k,true));
+    if(bad.length){q('.summary').classList.add('show');const f=q(`[data-f="${bad[0]}"]`);f.scrollIntoView({block:'center',behavior:'smooth'});const i=f.querySelector('input,textarea');if(i)i.focus({preventScroll:true});return}
+    q('.fb').style.display='none';q('.thanks').style.display='block';
+  });
+  if(form.dataset.modal){form.querySelector('.close').onclick=()=>modal.classList.remove('open')}
+  form._topic=t=>{const el=q('.topic');el.textContent=t?'Тема: '+t:'';el.style.display=t?'block':'none'};
+});
+const modal=document.getElementById('modal'),mform=modal.querySelector('form');
+document.addEventListener('click',e=>{const b=e.target.closest('.js-open');if(!b)return;e.preventDefault();mm.classList.remove('open');mform._topic(b.dataset.topic||'');modal.classList.add('open');setTimeout(()=>mform.querySelector('input').focus(),50)});
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');mm.classList.remove('open')}});
+
+/* счётчики: итоговое число уже в HTML, скрипт только проигрывает эффект */
+const counters=[...document.querySelectorAll('.count')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(el){const to=+el.dataset.target;if(reduce){el.textContent=to;return}const t0=performance.now();el.textContent='0';const step=n=>{const p=Math.min((n-t0)/1800,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);else el.textContent=to};requestAnimationFrame(step)}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){play(en.target);io.unobserve(en.target)}}),{threshold:.6});counters.forEach(c=>io.observe(c))}
+document.getElementById('replay').onclick=()=>counters.forEach(play);
+document.getElementById('botview').onclick=()=>{counters.forEach(c=>c.textContent=c.dataset.target);document.getElementById('botnote').textContent='Так цифры видит бот без JavaScript: сразу 520, 1800 и 17. Нулей в коде нет.'};
+
+/* внешние ссылки-заглушки: на сайте откроются в новой вкладке */
+document.querySelectorAll('a[target="_blank"][href="#"]').forEach(a=>{a.title=(a.title?a.title+'. ':'')+'На сайте откроется в новой вкладке';a.addEventListener('click',e=>e.preventDefault())});
+
+/* кнопка наверх */
+const up=document.getElementById('up');
+addEventListener('scroll',()=>up.classList.toggle('show',scrollY>700),{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+</script>
+</body>
+</html>
