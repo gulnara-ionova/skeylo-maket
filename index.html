@@ -79,7 +79,10 @@ h2{font-size:40px;line-height:1.1;font-weight:700;color:var(--ink);letter-spacin
 .cta{margin-top:28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .cta .btn{height:58px;padding:0 30px;font-size:17px}
 .cta p{font-size:14px;line-height:1.4;color:var(--dmut);max-width:330px}
-.di{position:absolute;right:var(--side);bottom:40px;z-index:2;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.94);color:var(--ink);padding:12px 16px;font-size:12px;line-height:1.3;max-width:300px}
+.dis{position:absolute;right:var(--side);bottom:40px;z-index:2;display:flex;gap:10px}
+.di{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.94);color:var(--ink);padding:12px 16px;font-size:12px;line-height:1.3;max-width:290px}
+.di:hover{background:#fff}
+.di b.p3{background:var(--o)}
 .di b{flex:none;font-size:13px;color:#fff;background:var(--ink);padding:6px 8px;white-space:nowrap}
 .di strong{display:block;font-size:13px}
 /* мобильное меню */
@@ -105,7 +108,8 @@ h2{font-size:40px;line-height:1.1;font-weight:700;color:var(--ink);letter-spacin
  .usp{grid-template-columns:1fr;gap:10px}
  .usp div.i{display:flex;align-items:center;gap:14px;padding:14px}.num{font-size:30px;min-width:120px}.usp p{margin-top:0}
  .cta .btn{width:100%;font-size:16px;padding:0 16px}
- .di{position:relative;right:auto;bottom:auto;margin:24px 18px 0;max-width:none}
+ .dis{position:relative;right:auto;bottom:auto;margin:24px 18px 0;flex-direction:column}
+ .di{max-width:none}
  .hero .shade{background:rgba(10,11,14,.72)}
 }
 </style>
@@ -149,7 +153,10 @@ h2{font-size:40px;line-height:1.1;font-weight:700;color:var(--ink);letter-spacin
       <p>Первая консультация и аудит штрафов бесплатно. Разберём ситуацию и подскажем, что можно сделать.</p>
     </div>
   </div>
-  <a class="di" href="#" target="_blank" rel="noopener"><b>Data Insight</b><span><strong>В карте «Экосистема электронной торговли»</strong>2024, 2025</span></a>
+  <div class="dis">
+    <a class="di" href="https://300.pravo.ru/award/2026-lidery-po-otraslam-i-praktikam-arbitraznoe-sudoproizvodstvo-regionalnyj-rejting-srednie-i-malye-spory-mid-market" target="_blank" rel="noopener"><b class="p3">ПРАВО-300</b><span><strong>2-я группа · Арбитраж</strong>средние и малые споры, 2026</span></a>
+    <a class="di" href="#" target="_blank" rel="noopener"><b>Data Insight</b><span><strong>В карте «Экосистема электронной торговли»</strong>2024, 2025</span></a>
+  </div>
 </section>
 
 <div class="mm" id="mm" role="dialog" aria-label="Меню">
@@ -251,6 +258,59 @@ h2{font-size:40px;line-height:1.1;font-weight:700;color:var(--ink);letter-spacin
     <p class="lead">Сопровождаем не только споры с площадками, но и крупные сделки, корпоративные и таможенные дела.</p>
     <div class="ugrid" id="ugrid"></div>
     <a class="more" href="#">Все кейсы →</a>
+  </div>
+</section>
+
+<!-- ================= 2.7 КТО МЫ ================= -->
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.about .txt p{margin-top:18px;font-size:17px;line-height:1.6;color:var(--txt)}
+.about .txt .more{margin-top:24px}
+.about .lbl{font-size:14px;font-weight:700;color:var(--mut);margin-bottom:14px}
+.aw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.aw a{display:flex;flex-direction:column;border:1px solid var(--ln);border-top:3px solid var(--o);padding:20px 18px 16px;background:#fff;transition:box-shadow .2s}
+.aw a:hover{box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.aw .mark{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--ink);letter-spacing:.2px}
+.aw .mark i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
+.aw .mark i.o{background:var(--o)}
+.aw h3{margin-top:14px;font-size:17px;line-height:1.3;color:var(--ink)}
+.aw p{margin-top:8px;font-size:14px;line-height:1.45;color:var(--mut);flex:1}
+.aw span.go{margin-top:14px;font-size:13px;font-weight:700;color:var(--od)}
+@media (max-width:1000px){.about .wrap{grid-template-columns:1fr;gap:30px}}
+@media (max-width:700px){.aw{grid-template-columns:1fr}}
+</style>
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="txt">
+      <h2>Skeylo — юридическая компания для e‑commerce и ритейла</h2>
+      <p>Мы специализируемся на праве электронной торговли: ведём споры с маркетплейсами, защищаем бренды и товарные знаки, сопровождаем налоговые проверки и сделки с федеральными сетями.</p>
+      <p>В команде 17 юристов, среди них руководители практик по арбитражу и интеллектуальной собственности. Работаем с селлерами, производителями и брендами по всей России.</p>
+      <a class="more" href="#">Подробнее о компании →</a>
+    </div>
+    <div>
+      <div class="lbl">Признание рынка</div>
+      <div class="aw">
+        <a href="https://300.pravo.ru/award/2026-lidery-po-otraslam-i-praktikam-arbitraznoe-sudoproizvodstvo-regionalnyj-rejting-srednie-i-malye-spory-mid-market" target="_blank" rel="noopener">
+          <span class="mark"><i class="o">300</i>ПРАВО-300 · 2026</span>
+          <h3>Арбитражное судопроизводство</h3>
+          <p>Вторая группа регионального рейтинга в категории «Средние и малые споры»</p>
+          <span class="go">Смотреть рейтинг ↗</span>
+        </a>
+        <a href="https://300.pravo.ru/award/2026-lidery-po-otraslam-i-praktikam-intellektualnaa-sobstvennost-regionalnyj-rejting" target="_blank" rel="noopener">
+          <span class="mark"><i class="o">300</i>ПРАВО-300 · 2026</span>
+          <h3>Интеллектуальная собственность</h3>
+          <p>Вошли в региональный рейтинг юридических компаний</p>
+          <span class="go">Смотреть рейтинг ↗</span>
+        </a>
+        <a href="#" target="_blank" rel="noopener">
+          <span class="mark"><i>DI</i>Data Insight · 2024, 2025</span>
+          <h3>Экосистема электронной торговли</h3>
+          <p>Skeylo на карте ключевых сервисов e-commerce в России</p>
+          <span class="go">Смотреть карту ↗</span>
+        </a>
+      </div>
+      <p class="note">Круглые значки условные: на сайте будут официальные значки рейтингов.</p>
+    </div>
   </div>
 </section>
 
